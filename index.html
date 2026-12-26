@@ -8,153 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#f2ede4; --ink:#14110e; --muted:#6d635a; --line:rgba(20,17,14,.16);
-  --tan:#9c6b3f;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer;color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400}
-
-header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:40}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 28px}
-.brand{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;letter-spacing:.22em;text-transform:uppercase}
-.brand small{display:block;font-family:Inter;font-size:9px;letter-spacing:.32em;color:var(--muted);margin-top:3px}
-nav.main{display:flex;gap:26px;font-size:12.5px;letter-spacing:.04em;color:var(--muted)}
-nav.main a:hover{color:var(--ink)}
-.cartbtn{border:1px solid var(--ink);background:transparent;padding:9px 15px;font-size:12px;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
-.cartbtn:hover{background:rgba(20,17,14,.06)}
-.badge{background:var(--ink);color:var(--paper);font-size:10.5px;min-width:17px;height:17px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
-
-.btn{border:none;background:var(--ink);color:var(--paper);padding:14px 26px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
-.btn:hover{background:#2b2620}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-.btn.ghost:hover{background:rgba(20,17,14,.06)}
-.btn.block{width:100%;padding:15px}
-.btn[disabled]{opacity:.5;cursor:default}
-
-.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:0;border-bottom:1px solid var(--line)}
-.hero .txt{padding:76px 56px 76px 28px;display:flex;flex-direction:column;justify-content:center}
-.eyebrow{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
-.hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(38px,5vw,64px);line-height:1.02;font-weight:400;margin:0 0 20px;letter-spacing:-.015em}
-.hero p{color:var(--muted);max-width:36ch;margin:0 0 30px;font-size:15px}
-.hero .pic{position:relative;overflow:hidden}
-.hero .pic img{width:100%;height:100%;object-fit:cover;min-height:420px}
-.hero .pic::after{content:'';position:absolute;inset:0;border-left:1px solid var(--line)}
-
-.strip{border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr)}
-.strip div{padding:16px 12px;text-align:center;font-size:11.5px;color:var(--muted);border-right:1px solid var(--line);letter-spacing:.03em}
-.strip div:last-child{border-right:none}
-.strip b{display:block;color:var(--ink);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
-
-section{padding:64px 0}
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:28px}
-.sec-head h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(26px,3vw,38px);font-weight:400;margin:0}
-.sec-head span{font-size:11px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
-.tabs{display:flex;gap:8px;margin-bottom:26px;flex-wrap:wrap}
-.tab{border:1px solid var(--line);background:transparent;color:var(--muted);font-size:12px;padding:7px 15px;letter-spacing:.04em}
-.tab.on{border-color:var(--ink);color:var(--ink)}
-
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 20px}
-.card .ph{position:relative;overflow:hidden;background:#e6dfd3}
-.card img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s ease}
-.card:hover img{transform:scale(1.04)}
-.card .tag{position:absolute;top:10px;left:10px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;background:var(--paper);padding:4px 8px;border:1px solid var(--line)}
-.card h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:500;margin:12px 0 3px}
-.card .desc{font-size:12.5px;color:var(--muted);margin:0 0 9px;min-height:34px}
-.price{font-size:14px;font-weight:500}
-.price s{font-weight:400;color:var(--muted);margin-left:8px;font-size:12.5px}
-.card .row{display:flex;gap:7px;margin-top:11px}
-.card .row .btn{flex:1;padding:11px 6px;font-size:11px;letter-spacing:.08em}
-.fav{border:1px solid var(--line);background:transparent;color:var(--muted);width:38px;font-size:14px}
-.fav.on{color:var(--ink);border-color:var(--ink)}
-
-.split{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
-.split img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
-.split .txt{padding:52px 44px;display:flex;flex-direction:column;justify-content:center}
-.split h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(24px,3vw,34px);font-weight:400;margin:0 0 12px}
-.split p{color:var(--muted);font-size:14px;margin:0 0 22px}
-
-.table{width:100%;border-collapse:collapse;font-size:13px}
-.table th{text-align:left;font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 8px;border-bottom:1px solid var(--ink)}
-.table td{padding:11px 8px;border-bottom:1px solid var(--line)}
-.table td:first-child{font-family:'Cormorant Garamond',Georgia,serif;font-size:17px}
-
-.faq details{border-bottom:1px solid var(--line);padding:16px 0}
-.faq summary{cursor:pointer;list-style:none;font-size:15px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:'+';float:right;color:var(--muted)}
-.faq details[open] summary::after{content:'–'}
-.faq p{color:var(--muted);font-size:13.5px;margin:12px 0 0;max-width:70ch}
-
-footer{border-top:1px solid var(--line);padding:34px 0 60px;font-size:11.5px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.track{display:flex;gap:8px;margin-top:12px}
-.track input{max-width:180px}
-input,select,textarea{width:100%;background:transparent;border:1px solid var(--line);padding:11px 12px;font:inherit;font-size:13.5px;color:var(--ink);border-radius:0}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ink)}
-label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 5px}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-
-/* drawer */
-.overlay{position:fixed;inset:0;background:rgba(20,17,14,.42);opacity:0;pointer-events:none;transition:.3s;z-index:60}
-.overlay.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:92vw;background:var(--paper);border-left:1px solid var(--line);z-index:70;display:flex;flex-direction:column;transform:translateX(101%);transition:transform .35s cubic-bezier(.3,.8,.3,1)}
-.drawer.on{transform:none}
-.drawer .dh{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.drawer .dh h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:400;margin:0}
-.x{border:none;background:transparent;font-size:20px;line-height:1}
-.dbody{padding:18px 22px;flex:1;overflow-y:auto}
-.line{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.line img{width:58px;height:72px;object-fit:cover}
-.line .li{flex:1;font-size:13px}
-.line .li b{font-weight:500;display:block}
-.line .li span{color:var(--muted);font-size:12px}
-.qty{display:flex;align-items:center;gap:9px;margin-top:7px}
-.qty button{width:24px;height:24px;border:1px solid var(--line);background:transparent;font-size:13px;line-height:1}
-.dfoot{border-top:1px solid var(--line);padding:16px 22px}
-.tot{display:flex;justify-content:space-between;font-weight:500;font-size:15px;margin-bottom:13px}
-.empty{text-align:center;color:var(--muted);font-size:13.5px;padding:50px 0}
-.mini{font-size:10.5px;color:var(--muted);text-align:center;margin-top:11px;letter-spacing:.04em}
-.done{padding:34px 22px;text-align:center}
-.done .code{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;letter-spacing:.06em;margin:10px 0 4px}
-
-/* modal */
-.modal{position:fixed;inset:0;z-index:80;display:none;background:var(--paper)}
-.modal.on{display:grid;grid-template-columns:1fr 1fr;overflow-y:auto}
-.modal img{width:100%;height:100%;object-fit:cover}
-.modal .info{padding:44px 40px;position:relative}
-.modal h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:36px;font-weight:400;margin:0 0 8px}
-.modal .md{color:var(--muted);font-size:14px;margin:0 0 18px}
-.swatches{display:flex;gap:9px;margin:16px 0 20px}
-.sw{width:28px;height:28px;border:1px solid var(--line);padding:2px}
-.sw.on{outline:1px solid var(--ink);outline-offset:2px}
-.sw i{display:block;width:100%;height:100%}
-.specs{list-style:none;padding:0;margin:18px 0;font-size:13px;color:var(--muted)}
-.specs li{padding:7px 0;border-bottom:1px dotted var(--line);display:flex;justify-content:space-between}
-.specs li b{color:var(--ink);font-weight:500}
-.modal .x{position:absolute;top:14px;right:16px}
-
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);font-size:12.5px;padding:11px 20px;opacity:0;transition:.3s;z-index:90;pointer-events:none;letter-spacing:.04em}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-
-@media(max-width:900px){
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .hero{grid-template-columns:1fr}
-  .hero .txt{padding:48px 24px}
-  .split{grid-template-columns:1fr}
-  nav.main{display:none}
-  .modal.on{grid-template-columns:1fr}
-  .modal img{max-height:46vh}
-}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}.strip div:nth-child(2){border-right:none}}
-</style>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
@@ -167,7 +21,10 @@ label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
       <a href="#hediye">Hediye</a>
       <a href="#sss">S.S.S.</a>
     </nav>
-    <button class="cartbtn" id="openCart">Sepet <span class="badge" id="count">0</span></button>
+    <div class="hdr-right">
+      <button class="ghost-sm" id="authBtn">Giriş</button>
+      <button class="cartbtn" id="openCart">Sepet <span class="badge" id="count">0</span></button>
+    </div>
   </div>
 </header>
 
@@ -178,7 +35,7 @@ label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
     <p>Kestiğimiz her parça tek bir deri tabakasından çıkar. Dikişi elde, kenarı elde cilalı. Bir yıl sonra daha iyi görünür.</p>
     <a href="#koleksiyon" class="btn" style="align-self:flex-start">Koleksiyonu gör</a>
   </div>
-  <div class="pic"><img src="assets/img/hero-cep.jpg" alt="Paltosunun cebinden deri cüzdanını çıkaran bir erkek"></div>
+  <div class="pic"><img src="https://lorienseparis.com/cdn/shop/files/loriense-palto-cebi-genis.jpg?v=1797984129&width=2400" alt="Paltosunun iç cebinden deri cüzdanını çıkaran bir erkek"></div>
 </section>
 
 <div class="strip">
@@ -201,7 +58,7 @@ label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
 
 <section id="atolye" class="wrap" style="padding-top:0">
   <div class="split">
-    <img src="assets/img/vento.jpg" alt="Açık duran taba deri cüzdan">
+    <img src="https://lorienseparis.com/cdn/shop/files/Fildisi_mermerde_acik_antika_deri_cuzdan.png?v=1797535414&width=900" alt="Açık duran fildişi deri cüzdan">
     <div class="txt">
       <div class="eyebrow">Detay</div>
       <h3>Kapağı açınca</h3>
@@ -234,7 +91,7 @@ label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
       <p>Sepetteki not alanına en çok 140 karakter yazın. Mesajı not kartına aktarıp seçtiğiniz parçayla birlikte hediye kutusuna koyuyoruz.</p>
       <a href="#koleksiyon" class="btn ghost" style="align-self:flex-start">Hediyeyi seç</a>
     </div>
-    <img src="assets/img/milano.jpg" alt="Hediye kutusu ve deri el çantası">
+    <img src="https://lorienseparis.com/cdn/shop/files/loriense-hediye-notu-genis.jpg?v=1797984129&width=2400" alt="Hediye notu kartına yazan bir el">
   </div>
 </section>
 
@@ -275,254 +132,35 @@ label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
 </aside>
 
 <div class="modal" id="modal"></div>
+
+<div class="sheet" id="authSheet">
+  <div class="sheet-card">
+    <button class="x" id="authClose">×</button>
+    <div class="eyebrow">Hesap</div>
+    <h2 class="serif" id="authTitle">Giriş yap</h2>
+    <p class="auth-sub" id="authSub">Sepetin ve siparişlerin hesabına bağlanır.</p>
+    <label for="aMail">E-posta</label>
+    <input id="aMail" type="email" autocomplete="email">
+    <label for="aPass">Şifre</label>
+    <input id="aPass" type="password" autocomplete="current-password">
+    <div id="authErr" class="err"></div>
+    <button class="btn block" id="authSubmit">Giriş yap</button>
+    <div class="auth-swap" id="authSwap">Hesabın yok mu? <b>Kayıt ol</b></div>
+  </div>
+</div>
+
+<div class="sheet" id="accountSheet">
+  <div class="sheet-card wide">
+    <button class="x" id="accClose">×</button>
+    <div class="eyebrow">Hesabım</div>
+    <h2 class="serif" id="accMail">—</h2>
+    <div id="accBody"></div>
+    <button class="btn ghost block" id="logout" style="margin-top:22px">Çıkış yap</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
-<script type="module">
-/* ---------- 1. AYARLAR ---------- */
-const SUPABASE_URL = 'https://byzqcqukyvrtqsmhqkwz.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_lo_r2cRa8Tec7GAHRN2eKQ_MbUrZtYf';
-const PARA = n => n.toLocaleString('tr-TR', {style:'currency', currency:'TRY'});
-
-let db = null;
-if (!SUPABASE_URL.includes('BURAYA')) {
-  try {
-    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
-    db = createClient(SUPABASE_URL, SUPABASE_KEY);
-  } catch (e) { console.warn('Supabase yüklenemedi, demo modda çalışıyor.', e); }
-}
-
-/* ---------- 2. YEDEK VERİ (Supabase boşsa) ---------- */
-const YEDEK = [
-  {id:1, slug:'panter', name:'Panter', category:'cüzdan', price:669.99, old_price:1339.98, badge:'yeni',
-   description:'Kabartma amblemli, çift renk hakiki deri cüzdan.', image_url:'assets/img/panter.jpg',
-   colors:[{ad:'Siyah/taba', kod:'#1a1512'},{ad:'Kahve', kod:'#4a2f1d'}], capacity_cards:12, capacity_cash:'40 banknot', closure:'Kapaklı'},
-  {id:2, slug:'vento', name:'Vento', category:'cüzdan', price:599, old_price:1198, badge:'',
-   description:'Çıtçıtlı kapak, on kart gözü ve banknot bölmesi.', image_url:'assets/img/vento.jpg',
-   colors:[{ad:'Taba', kod:'#b07a45'},{ad:'Fildişi', kod:'#e8dcc8'},{ad:'Siyah', kod:'#17130f'}], capacity_cards:10, capacity_cash:'50 banknot', closure:'Çıtıtlı kapak'},
-  {id:3, slug:'nero', name:'Nero', category:'kartlık', price:499.99, old_price:999.98, badge:'',
-   description:'Yalnız kart taşıyanlar için ince, sert kartlık.', image_url:'assets/img/nero.jpg',
-   colors:[{ad:'Siyah', kod:'#141110'},{ad:'Kahve', kod:'#3a271a'}], capacity_cards:10, capacity_cash:'Yok', closure:'İkiye katlanır'},
-  {id:4, slug:'milano', name:'Milano', category:'çanta', price:1699, old_price:3398, badge:'',
-   description:'Fermuarlı el çantası, üç renkte.', image_url:'assets/img/milano.jpg',
-   colors:[{ad:'Espresso', kod:'#3b241a'},{ad:'Taba', kod:'#a06b3d'},{ad:'Siyah', kod:'#131010'}], capacity_cards:0, capacity_cash:'İç bölme', closure:'Fermuar'},
-  {id:5, slug:'kanguru', name:'Kanguru', category:'cüzdan', price:579.99, old_price:1159.98, badge:'',
-   description:'Klasik erkek cüzdanı, iki renk.', image_url:'assets/img/kanguru.jpg',
-   colors:[{ad:'Kestane', kod:'#5a3520'},{ad:'Siyah', kod:'#151110'}], capacity_cards:7, capacity_cash:'50 banknot', closure:'İkiye katlanır'},
-  {id:6, slug:'magno', name:'Magno', category:'cüzdan', price:629.99, old_price:1259.98, badge:'',
-   description:'Mıknatıslı kapak, az kart ve biraz nakit.', image_url:'assets/img/magno.jpg',
-   colors:[{ad:'Koyu kahve', kod:'#3b2a1e'},{ad:'Taba', kod:'#a26c3e'}], capacity_cards:4, capacity_cash:'25 banknot', closure:'Mıknatıslı'},
-  {id:7, slug:'ravel', name:'Ravel', category:'kartlık', price:529.99, old_price:1059.98, badge:'',
-   description:'Kemerli kartlık, kimliğin için şeffaf göz.', image_url:'assets/img/ravel.jpg',
-   colors:[{ad:'Tütün', kod:'#7a4a24'}], capacity_cards:7, capacity_cash:'—', closure:'Kemerli'},
-  {id:8, slug:'duo', name:'Duo', category:'kartlık', price:549.99, old_price:1099.98, badge:'',
-   description:'Çıtçıtlı kartlık, iki renk bir arada.', image_url:'assets/img/nero.jpg',
-   colors:[{ad:'Siyah/taba', kod:'#1a1512'}], capacity_cards:9, capacity_cash:'2.000 TL’ye kadar', closure:'Çıtçıtlı'}
-];
-
-/* ---------- 3. DURUM ---------- */
-let urunler = YEDEK.slice();
-let sepet = JSON.parse(localStorage.getItem('mahur_sepet') || '[]');
-let aktifKategori = 'tumu';
-
-const $ = s => document.querySelector(s);
-const grid = $('#grid'), dbody = $('#dbody'), dfoot = $('#dfoot'), modal = $('#modal');
-const toastEl = $('#toast');
-
-function toast(m) { toastEl.textContent = m; toastEl.classList.add('on'); setTimeout(() => toastEl.classList.remove('on'), 2200); }
-
-/* ---------- 4. VERİ ÇEKME ---------- */
-async function veriYukle() {
-  if (!db) return;
-  const { data, error } = await db.from('products').select('*').eq('active', true).order('sort');
-  if (!error && data && data.length) urunler = data;
-}
-
-/* ---------- 5. LİSTE ---------- */
-function kartHTML(p) {
-  const img = p.image_url || `https://picsum.photos/seed/${p.slug}/900/1125`;
-  return `<article class="card" data-id="${p.id}">
-    <div class="ph"><img src="${img}" alt="${p.name} deri ${p.category}" loading="lazy"
-      onerror="this.onerror=null;this.src='https://picsum.photos/seed/${p.slug}/900/1125'">
-      ${p.badge ? `<span class="tag">${p.badge}</span>` : ''}</div>
-    <h3>${p.name}</h3>
-    <p class="desc">${p.description || ''}</p>
-    <div class="price">${PARA(p.price)}${p.old_price ? `<s>${PARA(p.old_price)}</s>` : ''}</div>
-    <div class="row"><button class="btn ekle" data-id="${p.id}">Sepete ekle</button>
-      <button class="fav" data-fav="${p.id}" aria-label="Favori">♡</button></div>
-  </article>`;
-}
-
-function listele() {
-  const liste = aktifKategori === 'tumu' ? urunler : urunler.filter(p => p.category === aktifKategori);
-  grid.innerHTML = liste.map(kartHTML).join('');
-  $('#secCount').textContent = String(liste.length).padStart(2, '0') + ' parça';
-}
-
-grid.addEventListener('click', e => {
-  const ekleBtn = e.target.closest('.ekle');
-  if (ekleBtn) { sepeteEkle(Number(ekleBtn.dataset.id)); return; }
-  const fav = e.target.closest('[data-fav]');
-  if (fav) { fav.classList.toggle('on'); fav.textContent = fav.classList.contains('on') ? '♥' : '♡'; return; }
-  const kart = e.target.closest('.card');
-  if (kart) detay(Number(kart.dataset.id));
-});
-
-$('#tabs').addEventListener('click', e => {
-  const t = e.target.closest('.tab'); if (!t) return;
-  document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
-  t.classList.add('on'); aktifKategori = t.dataset.cat; listele();
-});
-
-/* ---------- 6. SEPET ---------- */
-const kaydet = () => { localStorage.setItem('mahur_sepet', JSON.stringify(sepet)); rozet(); cizSepet(); };
-const rozet = () => { $('#count').textContent = sepet.reduce((a, i) => a + i.adet, 0); };
-
-function sepeteEkle(id, adet = 1, renk = null) {
-  const p = urunler.find(x => x.id === id); if (!p) return;
-  const seciliRenk = renk || (p.colors?.[0]?.ad ?? '');
-  const v = sepet.find(i => i.id === id && i.renk === seciliRenk);
-  if (v) v.adet += adet; else sepet.push({ id, ad: p.name, fiyat: p.price, resim: p.image_url, renk: seciliRenk, adet });
-  kaydet(); toast(`${p.name} sepete eklendi`); acSepet();
-}
-
-function cizSepet() {
-  if (!sepet.length) {
-    dbody.innerHTML = `<div class="empty">Sepet boş.<br>Koleksiyondan bir parça seç.</div>`;
-    dfoot.innerHTML = `<button class="btn block ghost" id="kapat2">Koleksiyona dön</button>`;
-    $('#kapat2').onclick = kapatSepet; return;
-  }
-  dbody.innerHTML = sepet.map((i, ix) => `
-    <div class="line">
-      <img src="${i.resim || ''}" alt="">
-      <div class="li"><b>${i.ad}</b><span>${i.renk}</span>
-        <div class="qty">
-          <button data-az="${ix}">−</button><span>${i.adet}</span><button data-cok="${ix}">+</button>
-          <button data-sil="${ix}" style="width:auto;border:none;margin-left:auto;color:var(--muted);font-size:11.5px">kaldır</button>
-        </div>
-      </div>
-      <div style="font-size:13px;font-weight:500">${PARA(i.fiyat * i.adet)}</div>
-    </div>`).join('') + `
-    <label for="not">Hediye notu (en çok 140 karakter)</label>
-    <textarea id="not" maxlength="140" rows="2" placeholder="Her gün yanında taşıyacağın bir şey olsun istedim.">${localStorage.getItem('mahur_not') || ''}</textarea>
-    <label for="paket">Teslimat</label>
-    <select id="paket"><option value="hediye">Hediye kutusunda gönder</option><option value="standart">Standart paket</option></select>`;
-
-  const toplam = sepet.reduce((a, i) => a + i.fiyat * i.adet, 0);
-  dfoot.innerHTML = `<div class="tot"><span>Ara toplam</span><span>${PARA(toplam)}</span></div>
-    <button class="btn block" id="odev">Sipariş talebi gönder</button>
-    <div class="mini">Ödeme alınmaz, talebiniz kaydedilir.</div>`;
-  $('#odev').onclick = formAc;
-
-  $('#not').oninput = e => localStorage.setItem('mahur_not', e.target.value);
-  dbody.querySelectorAll('[data-az]').forEach(b => b.onclick = () => { const i = sepet[b.dataset.az]; i.adet > 1 ? i.adet-- : sepet.splice(b.dataset.az, 1); kaydet(); });
-  dbody.querySelectorAll('[data-cok]').forEach(b => b.onclick = () => { sepet[b.dataset.cok].adet++; kaydet(); });
-  dbody.querySelectorAll('[data-sil]').forEach(b => b.onclick = () => { sepet.splice(b.dataset.sil, 1); kaydet(); });
-}
-
-function acSepet() { $('#drawer').classList.add('on'); $('#overlay').classList.add('on'); cizSepet(); }
-function kapatSepet() { $('#drawer').classList.remove('on'); $('#overlay').classList.remove('on'); }
-$('#openCart').onclick = acSepet;
-$('#closeCart').onclick = kapatSepet;
-$('#overlay').onclick = kapatSepet;
-
-/* ---------- 7. SİPARİŞ FORMU ---------- */
-function formAc() {
-  const toplam = sepet.reduce((a, i) => a + i.fiyat * i.adet, 0);
-  dbody.innerHTML = `
-    <div class="f2">
-      <div><label for="ad">Ad soyad</label><input id="ad" required></div>
-      <div><label for="tel">Telefon</label><input id="tel" inputmode="tel" placeholder="05xx xxx xx xx" required></div>
-    </div>
-    <div class="f2">
-      <div><label for="il">İl</label><input id="il" required></div>
-      <div><label for="ep">E-posta</label><input id="ep" type="email"></div>
-    </div>
-    <label for="adres">Adres</label><textarea id="adres" rows="3" required></textarea>
-    <div style="font-size:12.5px;color:var(--muted);margin-top:14px">${sepet.length} kalem · ${PARA(toplam)}</div>
-    <div id="hata" style="color:#a33;font-size:12.5px;margin-top:8px"></div>`;
-  dfoot.innerHTML = `<button class="btn block" id="gonder">Talebi tamamla</button>
-    <button class="btn block ghost" id="geri" style="margin-top:8px">Sepete dön</button>`;
-  $('#geri').onclick = cizSepet;
-  $('#gonder').onclick = gonder;
-}
-
-async function gonder() {
-  const ad = $('#ad').value.trim(), tel = $('#tel').value.replace(/\s/g, ''), il = $('#il').value.trim(), adres = $('#adres').value.trim();
-  if (ad.length < 3 || tel.length < 10 || !il || adres.length < 8) { $('#hata').textContent = 'Ad, telefon, il ve adres alanlarını doldur.'; return; }
-  const btn = $('#gonder'); btn.disabled = true; btn.textContent = 'Kaydediliyor…';
-
-  const kod = 'MHR-' + Math.random().toString(36).slice(2, 5).toUpperCase() + Date.now().toString(36).slice(-4).toUpperCase();
-  const toplam = sepet.reduce((a, i) => a + i.fiyat * i.adet, 0);
-  const kayit = {
-    code: kod, customer_name: ad, phone: tel, email: $('#ep')?.value.trim() || null, city: il, address: adres,
-    gift_note: localStorage.getItem('mahur_not') || null, delivery: $('#paket')?.value || 'hediye',
-    total: toplam, status: 'yeni',
-    order_items: sepet.map(i => ({ product_id: i.id, name: i.ad, price: i.fiyat, qty: i.adet, color: i.renk }))
-  };
-
-  if (db) {
-    const { error } = await db.from('orders').insert(kayit);
-    if (error) { console.error(error); $('#hata').textContent = 'Kayıt başarısız: ' + error.message; btn.disabled = false; btn.textContent = 'Talebi tamamla'; return; }
-  } else {
-    console.log('DEMO SİPARİŞ', kayit);
-  }
-
-  sepet = []; localStorage.removeItem('mahur_sepet'); localStorage.removeItem('mahur_not'); rozet();
-  dbody.innerHTML = `<div class="done">
-      <div class="eyebrow">Talebiniz alındı</div>
-      <div class="code">${kod}</div>
-      <p style="font-size:13px;color:var(--muted)">Sipariş numaranız bu. Kargoya verildiğinde bu numarayla takip edebilirsiniz.</p>
-    </div>`;
-  dfoot.innerHTML = `<button class="btn block" id="kapat3">Tamam</button>`;
-  $('#kapat3').onclick = kapatSepet;
-}
-
-/* ---------- 8. ÜRÜN DETAY ---------- */
-function detay(id) {
-  const p = urunler.find(x => x.id === id); if (!p) return;
-  modal.innerHTML = `<img src="${p.image_url || ''}" alt="${p.name}">
-    <div class="info">
-      <button class="x" id="mClose">×</button>
-      <div class="eyebrow">${p.category}</div>
-      <h2>${p.name}</h2>
-      <p class="md">${p.description || ''}</p>
-      <div class="price" style="font-size:18px">${PARA(p.price)}${p.old_price ? `<s>${PARA(p.old_price)}</s>` : ''}</div>
-      <label>Renk</label>
-      <div class="swatches">${(p.colors || []).map((c, i) => `<button class="sw ${i === 0 ? 'on' : ''}" data-renk="${c.ad}" title="${c.ad}"><i style="background:${c.kod}"></i></button>`).join('')}</div>
-      <ul class="specs">
-        <li><span>Kart gözü</span><b>${p.capacity_cards || '—'}</b></li>
-        <li><span>Nakit</span><b>${p.capacity_cash || '—'}</b></li>
-        <li><span>Kapanış</span><b>${p.closure || '—'}</b></li>
-        <li><span>Malzeme</span><b>Hakiki deri</b></li>
-      </ul>
-      <button class="btn block" id="mEkle">Sepete ekle</button>
-      <div class="mini">2 yıl atölye garantisi · 14 gün iade</div>
-    </div>`;
-  modal.classList.add('on');
-  document.body.style.overflow = 'hidden';
-  let secili = p.colors?.[0]?.ad || '';
-  modal.querySelectorAll('.sw').forEach(b => b.onclick = () => {
-    modal.querySelectorAll('.sw').forEach(x => x.classList.remove('on')); b.classList.add('on'); secili = b.dataset.renk;
-  });
-  $('#mEkle').onclick = () => { sepeteEkle(p.id, 1, secili); kapatModal(); };
-  $('#mClose').onclick = kapatModal;
-}
-function kapatModal() { modal.classList.remove('on'); modal.innerHTML = ''; document.body.style.overflow = ''; }
-
-/* ---------- 9. SİPARİŞ TAKİP ---------- */
-$('#trackBtn').onclick = async () => {
-  const kod = $('#trackCode').value.trim().toUpperCase();
-  const out = $('#trackOut');
-  if (!kod) return;
-  if (!db) { out.textContent = 'Takip için Supabase bağlantısı gerekiyor.'; return; }
-  const { data, error } = await db.from('orders').select('code,status,total,created_at').eq('code', kod).maybeSingle();
-  out.innerHTML = error || !data ? 'Kayıt bulunamadı.' : `${data.code} · ${new Date(data.created_at).toLocaleDateString('tr-TR')} · <b>${data.status}</b>`;
-};
-
-/* ---------- 10. BAŞLAT ---------- */
-await veriYukle();
-listele();
-rozet();
-</script>
+<script type="module" src="assets/app.js"></script>
 </body>
 </html>
