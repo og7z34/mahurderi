@@ -1,5 +1,5 @@
 /* ---------- AYARLAR ---------- */
-const SUPABASE_URL = 'https://byzqcqukyvrtqsmhqkwz.supabase.co';
+const SUPABASE_URL = 'https://byzcguokywrtqsmhqkwz.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_lo_r2cRa8Tec7GAHRN2eKQ_MbUrZtYf';
 const PARA = n => n.toLocaleString('tr-TR', {style:'currency', currency:'TRY'});
 
