@@ -1,6 +1,6 @@
 /* ---------- AYARLAR ---------- */
 const SUPABASE_URL = 'https://byzqcqukyvrtqsmhqkwz.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_lo_zRa8Tec76AHR2QnM0_MbuZ-l2Vf';
+const SUPABASE_KEY = 'sb_publishable_lo_r2cRa8Tec7GAHRN2eKQ_MbUrZtYf';
 const PARA = n => n.toLocaleString('tr-TR', {style:'currency', currency:'TRY'});
 
 const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
