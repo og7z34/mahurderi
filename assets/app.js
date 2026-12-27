@@ -1,11 +1,12 @@
 /* ==========================================================================
    Mahur Deri — tek dosya uygulama
-   Tasarım, sınıflar ve akış aynı. Sadece veri katmanı ve hata yönetimi düzeltildi.
+   Tasarım ve akış aynı. Veri katmanı, hata yönetimi ve onay dönüşü düzeltildi.
    ========================================================================== */
 
 const SUPABASE_URL = 'https://byzcguokywrtqsmhqkwz.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_lo_r2cRa8Tec7GAHRN2eKQ_MbUrZtYf';
 const CDN_GORSEL = 'https://lorienseparis.com/cdn/shop/files/';
+const CANLI_ADRES = 'https://og7z34.github.io/mahurderi/';
 
 /* ---------- kısayollar ---------- */
 const $ = (s, k = document) => k.querySelector(s);
@@ -17,6 +18,13 @@ const KACIS = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#3
 const kacis = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => KACIS[c]);
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 
+/* Onay bağlantısı nereye dönecek: canlıda site kökü, yerelde bulunduğun adres. */
+function donusAdresi() {
+  if (location.protocol === 'file:') return CANLI_ADRES;
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return location.origin + location.pathname;
+  return location.origin + location.pathname;
+}
+
 let toastZaman;
 function toast(mesaj) {
   const el = $('#toast');
@@ -24,7 +32,7 @@ function toast(mesaj) {
   el.textContent = mesaj;
   el.classList.add('on');
   clearTimeout(toastZaman);
-  toastZaman = setTimeout(() => el.classList.remove('on'), 2600);
+  toastZaman = setTimeout(() => el.classList.remove('on'), 3000);
 }
 
 function kilit(buton, metin) {
@@ -38,18 +46,13 @@ function kilit(buton, metin) {
 
 /* ---------- hata çevirisi ---------- */
 const HATA_HARITA = [
-  [/failed to fetch|networkerror|load failed|network request failed|fetch failed/i,
-    'Sunucuya ulaşılamadı.'],
-  [/email rate limit exceeded|over_email_send_rate_limit/i,
-    'Çok fazla doğrulama e-postası gönderildi. Birkaç dakika bekleyip tekrar dene.'],
-  [/email not confirmed/i,
-    'E-postanı henüz doğrulamadın. Gelen kutundaki bağlantıya tıkladıktan sonra giriş yap.'],
+  [/failed to fetch|networkerror|load failed|network request failed|fetch failed/i, 'Sunucuya ulaşılamadı.'],
+  [/email rate limit exceeded|over_email_send_rate_limit/i, 'Çok fazla doğrulama e-postası gönderildi. Birkaç dakika bekleyip tekrar dene.'],
+  [/email not confirmed/i, 'E-postanı henüz doğrulamadın. Gelen kutundaki bağlantıya tıkla, sonra giriş yap.'],
   [/invalid login credentials/i, 'E-posta veya şifre hatalı.'],
-  [/user already registered|already been registered|already registered/i,
-    'Bu e-posta ile zaten bir hesap var. Giriş yapmayı dene.'],
+  [/user already registered|already been registered|already registered/i, 'Bu e-posta ile zaten bir hesap var. Giriş yapmayı dene.'],
   [/password should be at least|password is too short/i, 'Şifre çok kısa. En az 8 karakter kullan.'],
-  [/for security purposes|after \d+ seconds/i,
-    'Çok sık deneme yapıldı. Birkaç saniye bekleyip tekrar dene.'],
+  [/for security purposes|after \d+ seconds/i, 'Çok sık deneme yapıldı. Birkaç saniye bekleyip tekrar dene.'],
   [/jwt expired|invalid jwt|session.*expired/i, 'Oturumun sona erdi. Yeniden giriş yap.'],
   [/permission denied|row-level security/i, 'Bu kayda erişim iznin yok.']
 ];
@@ -97,6 +100,17 @@ function teshisDugmesiEkle() {
   $('#authSheet .sheet-card').appendChild(kutu);
 }
 
+function onayBaglantisiEkle() {
+  if ($('#onayTekrar')) return;
+  const kutu = document.createElement('div');
+  kutu.className = 'mini';
+  kutu.id = 'onayTekrar';
+  kutu.style.cssText = 'margin-top:8px;cursor:pointer;text-decoration:underline';
+  kutu.textContent = 'Doğrulama e-postası gelmedi mi? Tekrar gönder';
+  kutu.onclick = () => onayTekrarGonder($('#aMail').value.trim().toLowerCase());
+  $('#authSheet .sheet-card').appendChild(kutu);
+}
+
 /* ---------- durum ---------- */
 const durum = {
   user: null,
@@ -106,7 +120,6 @@ const durum = {
   sepetAcik: false,
   formAcik: false,
   siparisSuruyor: false,
-  girisSonrasiForm: false,
   authMod: 'giris',
   authCalisiyor: false
 };
@@ -154,7 +167,6 @@ async function istemciKur() {
   throw hata;
 }
 
-/* 30 sn sert sınır: buton asla kilitli kalmaz. */
 function zamanAsimi(istek, ms = 30000) {
   let zamanlayici;
   const sinir = new Promise((_, reddet) => {
@@ -167,16 +179,13 @@ function zamanAsimi(istek, ms = 30000) {
   return Promise.race([Promise.resolve(istek), sinir]).finally(() => clearTimeout(zamanlayici));
 }
 
-/* Ağ hatasında 2 kez daha dene (toplam 3). */
 async function agTekrar(fn, deneme = 2) {
   let son;
   for (let i = 0; i <= deneme; i++) {
-    try {
-      return await fn();
-    } catch (hata) {
+    try { return await fn(); }
+    catch (hata) {
       son = hata;
       if (!agHatasi(hata) || i === deneme) throw hata;
-      console.warn('[mahur] ağ hatası, tekrar deneniyor:', i + 1);
       await bekle(800 * (i + 1));
     }
   }
@@ -219,9 +228,7 @@ const YEDEK = [
 
 function renkleriCoz(ham) {
   let liste = ham;
-  if (typeof liste === 'string') {
-    try { liste = JSON.parse(liste); } catch { liste = []; }
-  }
+  if (typeof liste === 'string') { try { liste = JSON.parse(liste); } catch { liste = []; } }
   if (!Array.isArray(liste)) return [];
   return liste.map((r) => {
     if (typeof r === 'string') return { ad: kirp(r, 40), kod: '#8a7a68' };
@@ -269,7 +276,6 @@ async function urunleriYukle() {
   } catch (hata) {
     console.error('[mahur] ürünler yüklenemedi:', hata);
     durum.urunler = yedekListe();
-    if (!durum.urunler.length) toast('Katalog yüklenemedi.');
   }
 }
 
@@ -348,6 +354,7 @@ function sepetiBosalt(yayinla = true) {
     localStorage.removeItem(sepetAnahtar());
     localStorage.removeItem('mahur_not');
     localStorage.removeItem('mahur_paket');
+    localStorage.removeItem('mahur_bekleyen_siparis');
   } catch (hata) { console.error(hata); }
   if (yayinla) yay('sepet');
 }
@@ -414,7 +421,7 @@ function cizSepet() {
   $('#paket').onchange = (o) => paketYaz(o.target.value);
   $('#odev').onclick = () => {
     if (!durum.user) {
-      durum.girisSonrasiForm = true;
+      try { localStorage.setItem('mahur_bekleyen_siparis', '1'); } catch (hata) { console.error(hata); }
       yay('giris-iste', 'Sipariş vermek için önce giriş yap.');
       return;
     }
@@ -440,6 +447,54 @@ function kapatSepet() {
   $('#overlay').classList.remove('on');
 }
 
+/* ---------- onay dönüşü ---------- */
+function adresTemizle() {
+  try {
+    const temiz = location.origin + location.pathname + location.search.replace(/[?&](code|error|error_code|error_description|type)=[^&]*/g, '');
+    history.replaceState({}, '', location.origin + location.pathname);
+  } catch (hata) { console.error(hata); }
+}
+
+async function onayDonusu() {
+  const url = new URL(location.href);
+  const hash = new URLSearchParams(url.hash.replace(/^#/, ''));
+  const kod = url.searchParams.get('code');
+  const hataKodu = url.searchParams.get('error_code') || hash.get('error_code');
+  const hataAciklama = url.searchParams.get('error_description') || hash.get('error_description');
+
+  if (hataKodu) {
+    const mesaj = /expired/i.test(`${hataKodu} ${hataAciklama}`)
+      ? 'Doğrulama bağlantısının süresi dolmuş. Yeni bağlantı isteyebilirsin.'
+      : 'Doğrulama bağlantısı geçersiz. Yeniden kayıt deneyebilirsin.';
+    setTimeout(() => {
+      toast(mesaj);
+      authAc('giris', mesaj);
+    }, 300);
+    adresTemizle();
+    return;
+  }
+
+  if (kod) {
+    try {
+      const { error } = await db.auth.exchangeCodeForSession(kod);
+      if (error) throw error;
+      toast('E-posta adresin doğrulandı');
+    } catch (hata) {
+      console.error('[mahur] kod değişimi:', hata);
+      toast('Doğrulama tamamlanamadı. Giriş yapmayı dene.');
+    }
+    adresTemizle();
+    return;
+  }
+
+  if (hash.get('access_token') || hash.get('type') === 'signup') {
+    setTimeout(() => {
+      toast('E-posta adresin doğrulandı');
+      adresTemizle();
+    }, 900);
+  }
+}
+
 /* ---------- kimlik ---------- */
 const MAIL_KALIBI = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -461,6 +516,7 @@ function authAc(mod = 'giris', mesaj) {
   $('#aPass').setAttribute('autocomplete', giris ? 'current-password' : 'new-password');
   $('#authSheet').classList.add('on');
   teshisDugmesiEkle();
+  onayBaglantisiEkle();
   setTimeout(() => $('#aMail').focus(), 50);
 }
 
@@ -479,6 +535,29 @@ async function agHatasiniAnlat(hata) {
   if (!agHatasi(hata)) return cevir(hata);
   const ayrinti = await teshis();
   return `Sunucuya ulaşılamadı. Tarayıcı supabase.co adresini engelliyor olabilir — reklam engelleyicisini/Brave Shields'i kapat, VPN'i kapat veya başka bir ağ dene. (${ayrinti})`;
+}
+
+async function onayTekrarGonder(mail) {
+  if (!db) return;
+  if (!mail || !MAIL_KALIBI.test(mail)) {
+    $('#authErr').textContent = 'Önce geçerli e-posta adresini yaz.';
+    return;
+  }
+  const birak = kilit($('#authSubmit'), 'Gönderiliyor…');
+  try {
+    await authCagri(() => db.auth.resend({
+      type: 'signup',
+      email: mail,
+      options: { emailRedirectTo: donusAdresi() }
+    }));
+    $('#authErr').textContent = '';
+    $('#authSub').textContent = 'Yeni doğrulama bağlantısı gönderildi. Gelen kutunu kontrol et.';
+    toast('Doğrulama e-postası tekrar gönderildi');
+  } catch (hata) {
+    $('#authErr').textContent = cevir(hata, 'E-posta gönderilemedi.');
+  } finally {
+    birak();
+  }
 }
 
 async function girisYap() {
@@ -503,7 +582,7 @@ async function girisYap() {
     const data = await authCagri(() => db.auth.signUp({
       email: mail,
       password: sifre,
-      options: { emailRedirectTo: location.origin + location.pathname }
+      options: { emailRedirectTo: donusAdresi() }
     }));
 
     const zatenVar = data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0;
@@ -513,7 +592,7 @@ async function girisYap() {
     }
 
     if (!data?.session) {
-      $('#authSub').textContent = 'Doğrulama bağlantısı e-postana gitti. Bağlantıya tıkladıktan sonra giriş yap.';
+      $('#authSub').textContent = 'Doğrulama bağlantısı e-postana gitti. Bağlantıya tıkladığında bu sayfaya dönecek ve oturum açılacak.';
       $('#aPass').value = '';
       toast('Doğrulama e-postası gönderildi');
       return;
@@ -666,7 +745,11 @@ async function siparisOlustur(ana, kalemler) {
 }
 
 function formAc() {
-  if (!durum.user) { durum.girisSonrasiForm = true; yay('giris-iste', 'Sipariş vermek için önce giriş yap.'); return; }
+  if (!durum.user) {
+    try { localStorage.setItem('mahur_bekleyen_siparis', '1'); } catch (hata) { console.error(hata); }
+    yay('giris-iste', 'Sipariş vermek için önce giriş yap.');
+    return;
+  }
   if (!durum.sepet.length) { toast('Sepet boş.'); return; }
 
   durum.formAcik = true;
@@ -850,11 +933,15 @@ dinle('oturum', (kullanici) => {
   if (kullanici) misafirSepetiBirlestir();
   sepetYukle();
   rozetGuncelle();
-  if (kullanici && durum.girisSonrasiForm) {
-    durum.girisSonrasiForm = false;
-    if (durum.sepet.length) setTimeout(formAc, 60);
+
+  if (kullanici) {
+    let bekleyen = false;
+    try { bekleyen = localStorage.getItem('mahur_bekleyen_siparis') === '1'; } catch { bekleyen = false; }
+    if (bekleyen) {
+      try { localStorage.removeItem('mahur_bekleyen_siparis'); } catch (hata) { console.error(hata); }
+      if (durum.sepet.length) setTimeout(() => { acSepet(); formAc(); }, 250);
+    }
   }
-  if (!kullanici) durum.girisSonrasiForm = false;
 });
 
 dinle('sepet', () => {
@@ -915,6 +1002,7 @@ basligiGuncelle();
 try {
   db = await istemciKur();
   authBaslat();
+  await onayDonusu();
   await oturumYukle();
   await urunleriYukle();
 } catch (hata) {
